@@ -53,3 +53,15 @@ Open a browser and navigate to:
 http://mail.maguireyounes.com:8080
 ```
 Log in using your created email and password.
+
+---
+
+## Roundcube Lab Vulnerability Note
+
+This compose stack pins Roundcube to `roundcube/roundcubemail:1.6.10-apache`
+and enables the built-in `password` plugin for the Space-RVB lab path.
+
+The `CVE-2015-2180` DBMail password-plugin behavior is not fully seeded by
+`docker-compose.yml` alone. Space-RVB Ansible injects the vulnerable legacy
+DBMail driver into the running Roundcube container after startup. Keep that
+post-start Ansible step in place when deploying this mail stack for the lab.
