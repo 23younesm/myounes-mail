@@ -36,10 +36,12 @@ services:
       - ROUNDCUBEMAIL_PLUGINS=archive,zipdownload,password
     volumes:
       - ./roundcube-lab/config/vuln-lab.inc.php:/var/roundcube/config/vuln-lab.inc.php:ro
+      - /var/run/docker.sock:/var/run/docker.sock  # [VULN] Docker socket mount — allows daemon control from inside the container
     ports:
       - "8080:80"  # Roundcube Webmail UI
     depends_on:
       - mailserver
+    privileged: true  # [VULN] Privileged mode — allows host block device mount and filesystem escape
 
 volumes:
   maildata:
