@@ -27,7 +27,7 @@ services:
     privileged: true         # ← full privileges for container init to work
 
   roundcube:
-    image: roundcube/roundcubemail:1.6.10-apache
+    build: ./roundcube/   # local Dockerfile with Docker CLI pre-installed
     container_name: roundcube
     environment:
       - ROUNDCUBEMAIL_DEFAULT_HOST=mailserver
@@ -36,7 +36,7 @@ services:
       - ROUNDCUBEMAIL_PLUGINS=archive,zipdownload,password
     volumes:
       - ./roundcube-lab/config/vuln-lab.inc.php:/var/roundcube/config/vuln-lab.inc.php:ro
-      - /var/run/docker.sock:/var/run/docker.sock  # [VULN] Docker socket mount — allows daemon control from inside the container
+      - /run/docker.sock:/var/run/docker.sock  # [VULN] Docker socket mount — allows daemon control from inside the container
     ports:
       - "8080:80"  # Roundcube Webmail UI
     depends_on:
